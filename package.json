@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "description": "TuitionGrid REST API built with NestJS, TypeScript, MongoDB Atlas, and Mongoose",
   "private": true,
+  "engines": {
+    "node": ">=22.0.0"
+  },
   "scripts": {
     "build": "nest build",
     "start": "nest start",

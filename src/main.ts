@@ -14,7 +14,10 @@ async function bootstrap() {
   const frontendUrl = configService.get<string>('FRONTEND_URL') || 'http://localhost:5173';
 
   app.enableCors({
-    origin: frontendUrl.split(',').map((url) => url.trim()),
+    origin: frontendUrl
+      .split(',')
+      .map((url) => url.trim().replace(/\/+$/, ''))
+      .filter(Boolean),
     credentials: true,
   });
 
@@ -40,9 +43,9 @@ async function bootstrap() {
   const document = SwaggerModule.createDocument(app, swaggerConfig);
   SwaggerModule.setup('api/docs', app, document);
 
-  await app.listen(port);
-  logger.log(`TuitionGrid Backend running on http://localhost:${port}`);
-  logger.log(`Swagger Docs available at http://localhost:${port}/api/docs`);
+  await app.listen(port, '0.0.0.0');
+  logger.log(`TuitionGrid Backend running on port ${port}`);
+  logger.log(`Swagger Docs available at /api/docs`);
 }
 
 bootstrap();
